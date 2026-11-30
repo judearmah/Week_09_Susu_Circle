@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
 import DataGate from '../components/DataGate'
+import useGroups from '../hooks/useGroups'
 import { calculateTotals, formatAmount } from '../utils/totals'
 
-function Home({ groups, status, error, onRetry }) {
+function Home() {
   return (
     <div>
       <section className="rounded-xl bg-white p-8 shadow-sm">
@@ -23,15 +24,16 @@ function Home({ groups, status, error, onRetry }) {
         <h2 id="overview-title" className="mb-4 text-lg font-semibold text-slate-900">
           At a glance
         </h2>
-        <DataGate status={status} error={error} onRetry={onRetry}>
-          <HomeStats groups={groups} />
+        <DataGate>
+          <HomeStats />
         </DataGate>
       </section>
     </div>
   )
 }
 
-function HomeStats({ groups }) {
+function HomeStats() {
+  const { groups } = useGroups()
   const totals = groups.map(calculateTotals)
   const memberCount = totals.reduce((sum, t) => sum + t.memberCount, 0)
   const collected = totals.reduce((sum, t) => sum + t.totalCollected, 0)

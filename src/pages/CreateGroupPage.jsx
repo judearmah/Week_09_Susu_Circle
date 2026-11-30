@@ -2,15 +2,17 @@ import { Link, useNavigate } from 'react-router-dom'
 import DataGate from '../components/DataGate'
 import Field from '../components/Field'
 import useForm from '../hooks/useForm'
+import useGroups from '../hooks/useGroups'
 import { FREQUENCIES, validateGroup } from '../utils/validation'
 
 const initialValues = { name: '', amount: '', frequency: '', startDate: '' }
 
-function CreateGroupPage({ status, error, onRetry, onAddGroup }) {
+function CreateGroupPage() {
+  const { createGroup } = useGroups()
   const navigate = useNavigate()
 
-  function createGroup(values) {
-    const newId = onAddGroup({
+  function handleCreate(values) {
+    const newId = createGroup({
       name: values.name.trim(),
       amount: Number(values.amount),
       frequency: values.frequency,
@@ -19,7 +21,7 @@ function CreateGroupPage({ status, error, onRetry, onAddGroup }) {
     navigate(`/groups/${newId}`)
   }
 
-  const { values, errors, handleChange, handleSubmit } = useForm(initialValues, validateGroup, createGroup)
+  const { values, errors, handleChange, handleSubmit } = useForm(initialValues, validateGroup, handleCreate)
 
   return (
     <div>
@@ -30,7 +32,7 @@ function CreateGroupPage({ status, error, onRetry, onAddGroup }) {
         &larr; All groups
       </Link>
 
-      <DataGate status={status} error={error} onRetry={onRetry}>
+      <DataGate>
         <div className="max-w-xl rounded-xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">Create group</h1>
           <p className="mt-1 text-sm text-slate-500">

@@ -1,5 +1,9 @@
+import useGroups from '../hooks/useGroups'
+
 // Handles the three fetch states. The page content only shows once the data is ready.
-function DataGate({ status, error, onRetry, children }) {
+function DataGate({ children }) {
+  const { status, error, retry } = useGroups()
+
   if (status === 'loading') {
     return (
       <div
@@ -18,7 +22,7 @@ function DataGate({ status, error, onRetry, children }) {
         <p className="mt-1 text-sm">{error}</p>
         <button
           type="button"
-          onClick={onRetry}
+          onClick={retry}
           className="mt-4 rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
         >
           Try again

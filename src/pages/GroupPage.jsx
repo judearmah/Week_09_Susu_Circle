@@ -3,17 +3,10 @@ import DataGate from '../components/DataGate'
 import ContributionList from '../components/ContributionList'
 import GroupCard from '../components/GroupCard'
 import RecordContributionForm from '../components/RecordContributionForm'
+import useGroups from '../hooks/useGroups'
 
-function GroupPage({
-  groups,
-  status,
-  error,
-  onRetry,
-  onTogglePaid,
-  onAddMember,
-  onRemoveMember,
-  onRecordContribution,
-}) {
+function GroupPage() {
+  const { groups } = useGroups()
   const { id } = useParams()
   const group = groups.find((item) => String(item.id) === id)
 
@@ -26,18 +19,12 @@ function GroupPage({
         &larr; All groups
       </Link>
 
-      <DataGate status={status} error={error} onRetry={onRetry}>
+      <DataGate>
         {group ? (
           <div className="grid items-start gap-6 lg:grid-cols-2">
-            <GroupCard
-              key={group.id}
-              group={group}
-              onTogglePaid={onTogglePaid}
-              onAddMember={onAddMember}
-              onRemoveMember={onRemoveMember}
-            />
+            <GroupCard key={group.id} group={group} />
             <div className="space-y-6">
-              <RecordContributionForm key={group.id} group={group} onRecord={onRecordContribution} />
+              <RecordContributionForm key={group.id} group={group} />
               <ContributionList contributions={group.contributions} />
             </div>
           </div>
