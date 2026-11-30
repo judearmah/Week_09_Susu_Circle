@@ -8,15 +8,14 @@ A susu is a savings group where members contribute regularly and take turns rece
 
 | Validation errors | Successful submit |
 | --- | --- |
-| ![Create group errors](docs/create-group-error.png) | ![Create group success](docs/create-group-success.png) |
+| ![Create group errors](![alt text](<src/images/Screenshot 2026-11-30 072718.png>)) | ![Create group success](![alt text](<src/images/Screenshot 2026-11-30 072734.png>)) |
 
 **Record contribution form**
 
 | Validation errors | Successful submit |
 | --- | --- |
-| ![Record contribution errors](docs/contribution-error.png) | ![Record contribution success](docs/contribution-success.png) |
+| ![Record contribution errors](![alt text](<src/images/Screenshot 2026-11-30 072820.png>)) | ![Record contribution success](![alt text](<src/images/Screenshot 2026-11-30 072842.png>)) |
 
-**Earlier steps:** [groups page](docs/groups-page.png) and [one group page](docs/group-page.png)
 
 ## Built with
 
