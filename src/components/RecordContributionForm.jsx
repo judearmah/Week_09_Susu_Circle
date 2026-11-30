@@ -1,27 +1,29 @@
 import { useState } from 'react'
 import Field from './Field'
 import useForm from '../hooks/useForm'
+import useGroups from '../hooks/useGroups'
 import { formatAmount } from '../utils/totals'
 import { todayISO } from '../utils/dates'
 import { validateContribution } from '../utils/validation'
 
-function RecordContributionForm({ group, onRecord }) {
+function RecordContributionForm({ group }) {
+  const { recordContribution } = useGroups()
   const [recorded, setRecorded] = useState('')
   const { members } = group
 
   const initialValues = { memberId: '', amount: String(group.amount), date: todayISO() }
 
-  function recordContribution(values) {
+  function handleRecord(values) {
     const member = members.find((item) => String(item.id) === values.memberId)
     const amount = Number(values.amount)
-    onRecord(group.id, { memberId: member.id, memberName: member.name, amount, date: values.date })
+    recordContribution(group.id, { memberId: member.id, memberName: member.name, amount, date: values.date })
     setRecorded(`Recorded ${formatAmount(amount)} from ${member.name}.`)
   }
 
   const { values, errors, handleChange, handleSubmit } = useForm(
     initialValues,
     validateContribution,
-    recordContribution,
+    handleRecord,
   )
 
   return (

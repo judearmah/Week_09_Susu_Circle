@@ -1,4 +1,8 @@
-function MemberRow({ member, onTogglePaid, onRemove }) {
+import useGroups from '../hooks/useGroups'
+
+function MemberRow({ groupId, member }) {
+  const { togglePaid, removeMember } = useGroups()
+
   const labelClasses = member.paid
     ? 'bg-emerald-100 text-emerald-800'
     : 'bg-amber-100 text-amber-800'
@@ -12,7 +16,7 @@ function MemberRow({ member, onTogglePaid, onRemove }) {
         </span>
         <button
           type="button"
-          onClick={onTogglePaid}
+          onClick={() => togglePaid(groupId, member.id)}
           aria-label={member.paid ? `Mark ${member.name} as pending` : `Mark ${member.name} as paid`}
           className="rounded-md border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:border-emerald-500 hover:text-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
         >
@@ -20,7 +24,7 @@ function MemberRow({ member, onTogglePaid, onRemove }) {
         </button>
         <button
           type="button"
-          onClick={onRemove}
+          onClick={() => removeMember(groupId, member.id)}
           aria-label={`Remove ${member.name}`}
           className="rounded-md px-2 py-1 text-slate-400 hover:bg-slate-100 hover:text-red-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
         >

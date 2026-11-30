@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import MemberRow from './MemberRow'
+import useGroups from '../hooks/useGroups'
 import { formatDate } from '../utils/dates'
 import { calculateTotals, formatAmount } from '../utils/totals'
 
-function GroupCard({ group, onTogglePaid, onAddMember, onRemoveMember }) {
+function GroupCard({ group }) {
+  const { addMember } = useGroups()
   const { id, name, amount, frequency, startDate, members } = group
   const [newName, setNewName] = useState('')
 
@@ -13,7 +15,7 @@ function GroupCard({ group, onTogglePaid, onAddMember, onRemoveMember }) {
     event.preventDefault()
     const trimmed = newName.trim()
     if (trimmed === '') return
-    onAddMember(id, trimmed)
+    addMember(id, trimmed)
     setNewName('')
   }
 
@@ -77,12 +79,7 @@ function GroupCard({ group, onTogglePaid, onAddMember, onRemoveMember }) {
       ) : (
         <ul className="mt-2 divide-y divide-slate-100">
           {members.map((member) => (
-            <MemberRow
-              key={member.id}
-              member={member}
-              onTogglePaid={() => onTogglePaid(id, member.id)}
-              onRemove={() => onRemoveMember(id, member.id)}
-            />
+            <MemberRow key={member.id} groupId={id} member={member} />
           ))}
         </ul>
       )}
