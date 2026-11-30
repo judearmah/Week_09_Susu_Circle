@@ -4,7 +4,7 @@ import GroupList from '../components/GroupList'
 import useGroups from '../hooks/useGroups'
 
 function GroupsPage() {
-  const { groups, resetToSampleData } = useGroups()
+  const { resetToSampleData } = useGroups()
 
   return (
     <div>
@@ -18,7 +18,7 @@ function GroupsPage() {
         </Link>
       </div>
       <DataGate>
-        <GroupList groups={groups} />
+        <GroupList />
         <div className="mt-8 border-t border-slate-200 pt-4 text-sm text-slate-500">
           <p>Your changes are saved in this browser.</p>
           <button
