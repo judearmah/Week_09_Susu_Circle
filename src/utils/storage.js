@@ -51,6 +51,15 @@ export function normaliseGroups(groups) {
   }))
 }
 
+// Checks data that was fetched (or saved) and fills in the optional fields.
+// Throws an Error when the data is not in the expected format.
+export function parseGroups(data) {
+  if (!isValidGroups(data)) {
+    throw new Error('The groups file is not in the expected format.')
+  }
+  return normaliseGroups(data)
+}
+
 // Returns the saved groups, or null when nothing usable has been saved.
 export function loadSavedGroups() {
   try {
