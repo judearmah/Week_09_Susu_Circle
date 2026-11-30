@@ -1,5 +1,3 @@
-const STORAGE_KEY = 'susu-circle-groups'
-
 function isValidMember(member) {
   return (
     member !== null &&
@@ -58,32 +56,4 @@ export function parseGroups(data) {
     throw new Error('The groups file is not in the expected format.')
   }
   return normaliseGroups(data)
-}
-
-// Returns the saved groups, or null when nothing usable has been saved.
-export function loadSavedGroups() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY)
-    if (saved === null) return null
-    const parsed = JSON.parse(saved)
-    return isValidGroups(parsed) ? normaliseGroups(parsed) : null
-  } catch {
-    return null
-  }
-}
-
-export function saveGroups(groups) {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(groups))
-  } catch {
-    // Storage is full or blocked: the app keeps working, changes just won't survive a refresh.
-  }
-}
-
-export function clearSavedGroups() {
-  try {
-    localStorage.removeItem(STORAGE_KEY)
-  } catch {
-    // Nothing to clear if storage is blocked.
-  }
 }
